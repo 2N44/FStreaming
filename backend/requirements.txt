@@ -1,0 +1,7 @@
+fastapi
+pydantic
+lyricsgenius
+yt-dlp
+SQLAlchemy
+load_dotenv
+psycopg2
