@@ -1,6 +1,8 @@
 from db.models.base import Base
 from sqlalchemy import create_engine, ForeignKey
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, Session
+from typing import Annotated
+from fastapi import Depends
 import config
 
 engine = create_engine(config.settings.database_url)
@@ -13,3 +15,5 @@ def get_db():
         yield database
     finally:
         database.close()
+
+DbSession = Annotated[Session, Depends(get_db)]

@@ -9,4 +9,5 @@ class Workflow(Base):
     workflow_status: Mapped[int]
     uri: Mapped[str]
     status_message: Mapped[Optional[str]]
+    user_id: Mapped[int]
     jobs: Mapped[List["Job"]] = relationship(back_populates="workflow")

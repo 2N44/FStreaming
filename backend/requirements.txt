@@ -5,3 +5,6 @@ yt-dlp
 SQLAlchemy
 load_dotenv
 psycopg2
+"pwdlib[argon2]"
+pyjwt
+python-multipart

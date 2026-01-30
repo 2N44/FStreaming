@@ -8,6 +8,7 @@ from db.models.job import Job
 from db.models.workflow import Workflow
 from sqlalchemy.orm import Session
 from db.core import get_db
+from schemas.token import TokenData
 
 @lru_cache
 def get_extractor() -> Extractor:
@@ -15,13 +16,6 @@ def get_extractor() -> Extractor:
 
 def get_filter() -> Filter:
     return Filter()
-
-def get_workflow_service(
-        extractor: Extractor = Depends(get_extractor),
-        response_filter: Filter = Depends(get_filter),
-        db_session: Session = Depends(get_db),
-    ):
-    return WorkflowService(extractor, response_filter, db_session)
 
 class WorkflowService():
 
@@ -35,7 +29,7 @@ class WorkflowService():
         self.response_filter = response_filter
         self.session = db_session
 
-    async def create_workflow(self, uri: str) -> Workflow:
+    async def create_workflow(self, uri: str, current_user: TokenData) -> Workflow:
         try:
             responses = await self.extractor.extract_info_from_url(uri)
         except Exception as e:
@@ -54,7 +48,8 @@ class WorkflowService():
         workflow = Workflow(
             workflow_status = WorkflowStatus.Created.value,
             uri = uri,
-            jobs = jobs
+            jobs = jobs,
+            user_id = current_user.user_id
         )
 
         self.session.add(workflow)
@@ -62,3 +57,10 @@ class WorkflowService():
         self.session.refresh(workflow)
 
         return workflow
+        
+def get_workflow_service(
+    extractor: Extractor = Depends(get_extractor),
+    response_filter: Filter = Depends(get_filter),
+    db_session: Session = Depends(get_db),
+) -> WorkflowService:
+    return WorkflowService(extractor, response_filter, db_session)

@@ -1,28 +1,15 @@
-/*CREATE TABLE workflow_status (
+CREATE TABLE app_user (
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-    status VARCHAR(10)
-)
-INSERT INTO workflow_status (status) VALUES
-    ('Created'),
-    ('Processing'),
-    ('Done'),
-    ('Failed');
-CREATE TABLE job_status (
-    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-    status VARCHAR(10)
+    email VARCHAR(255) NOT NULL,
+    username VARCHAR(255) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL
 );
-INSERT INTO job_status (status) VALUES
-    ('Created'),
-    ('Waiting'),
-    ('Downloaded'),
-    ('Tagged'),
-    ('Failed');
-*/
 CREATE TABLE workflow (
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     workflow_status INTEGER NOT NULL,
     uri VARCHAR(255) NOT NULL,
-    status_message VARCHAR(255) DEFAULT NULL
+    status_message VARCHAR(255) DEFAULT NULL,
+    user_id INTEGER REFERENCES app_user (id)
 );
 CREATE TABLE job (
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -53,5 +40,4 @@ CREATE TABLE metadata (
     disc INTEGER NOT NULL,
     total_disc INTEGER NOT NULL,
     date TIMESTAMP NOT NULL
-)
-
+);
